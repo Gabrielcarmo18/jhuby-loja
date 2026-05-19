@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | Jhuby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">JHUBY</a></div>
+        <h2>Finalização de Compra</h2>
+    </header>
+
+    <!-- Loader de Processamento -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <h3>Processando pagamento...</h3>
+    </div>
+
+    <main class="container">
+        <div id="successMsg" class="success-msg"></div>
+
+        <form id="checkoutForm" class="form-container" onsubmit="processCheckout(event)">
+            <h3>Dados de Entrega</h3>
+            <div class="form-group"><label>CEP</label><input type="text" required></div>
+            <div class="form-group"><label>Endereço Completo</label><input type="text" required></div>
+
+            <h3 style="margin-top: 30px;">Forma de Pagamento</h3>
+            <div class="form-group">
+                <select id="paymentMethod" required>
+                    <option value="pix">Pix (5% de desconto)</option>
+                    <option value="cartao">Cartão de Crédito</option>
+                    <option value="boleto">Boleto Bancário</option>
+                </select>
+            </div>
+
+            <div id="cardFields" style="display: none; background: var(--gray-light); padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                <div class="form-group"><label>Número do Cartão</label><input type="text"></div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="form-group" style="flex: 1;"><label>Validade</label><input type="text" placeholder="MM/AA"></div>
+                    <div class="form-group" style="flex: 1;"><label>CVV</label><input type="text" placeholder="123"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn accent" style="width: 100%; padding: 15px;">Finalizar Compra</button>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

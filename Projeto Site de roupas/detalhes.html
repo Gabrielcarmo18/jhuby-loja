@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes | Jhuby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- (Header padrão com carrinho) -->
+    <header>
+        <div class="logo"><a href="index.html">JHUBY</a></div>
+        <div class="user-actions">
+            <div class="cart-icon" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></div>
+        </div>
+    </header>
+
+    <main class="container details-layout">
+        <div class="details-left">
+            <img src="https://placehold.co/800x1000?text=Camiseta+Premium" alt="Produto" class="main-image">
+            <div class="thumbnails">
+                <img src="https://placehold.co/200x200?text=Frente" alt="Frente">
+                <img src="https://placehold.co/200x200?text=Costas" alt="Costas">
+            </div>
+        </div>
+        
+        <div class="details-right">
+            <h1>Camiseta Básica Premium</h1>
+            <h2 class="product-price" style="font-size: 2rem;">R$ 89,90</h2>
+            
+            <div class="payment-info">
+                <p>💳 Até <strong>6x sem juros</strong> no Cartão de Crédito</p>
+                <p>⚡ <strong>5% de desconto</strong> no Pix</p>
+                <p>📄 Boleto Bancário disponível</p>
+            </div>
+
+            <div class="selectors">
+                <label>Tamanho:</label>
+                <select id="sizeSelect">
+                    <option value="P">P</option>
+                    <option value="M" selected>M</option>
+                    <option value="G">G</option>
+                    <option value="GG">GG</option>
+                </select>
+
+                <label>Cor:</label>
+                <select>
+                    <option>Preto</option>
+                    <option>Branco</option>
+                    <option>Cinza</option>
+                </select>
+            </div>
+
+            <button onclick="addToCart('Camiseta Básica Premium', 89.90, 'Camiseta')" class="btn accent" style="width: 100%; padding: 15px; font-size: 1.1rem;">Adicionar ao Carrinho</button>
+        </div>
+    </main>
+
+    <!-- Sidebar do Carrinho -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span> <span id="cartTotal">R$ 0,00</span></div>
+            <a href="checkout.html" class="btn accent" style="width: 100%; text-align: center;">Avançar para Pagamento</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

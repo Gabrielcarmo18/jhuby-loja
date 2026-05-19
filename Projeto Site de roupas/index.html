@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhuby | Moda Moderna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">JHUBY</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar produtos...">
+            <button>🔎</button>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <div class="auth-links">
+                <a href="#">Entrar</a> | <a href="cadastro.html">Cadastrar-se</a>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div>
+            <h1>Nova Coleção de Inverno</h1>
+            <p>Descubra as últimas tendências com até 30% OFF</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Destaques da Jhuby</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://placehold.co/400x500?text=Camiseta+Basica" alt="Produto 1">
+                <div class="product-info">
+                    <h3>Camiseta Básica Premium</h3>
+                    <p class="product-price">R$ 89,90</p>
+                    <a href="detalhes.html" class="btn">Ver Detalhes</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://placehold.co/400x500?text=Jaqueta+Couro" alt="Produto 2">
+                <div class="product-info">
+                    <h3>Jaqueta de Couro Sintético</h3>
+                    <p class="product-price">R$ 299,90</p>
+                    <a href="detalhes.html" class="btn">Ver Detalhes</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sidebar do Carrinho Embutida no HTML principal -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span> <span id="cartTotal">R$ 0,00</span></div>
+            <a href="checkout.html" class="btn accent" style="width: 100%; text-align: center;">Avançar para Pagamento</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="text-align: center; color: var(--gray-dark); border-top: 1px solid #ddd; margin-top: 40px; padding-top: 20px;">
+            <p>&copy; 2026 Jhuby. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+<!-- Header com os IDs corretos de Autenticação -->
+<header>
+    <div class="logo">JHUBY</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Buscar produtos...">
+        <button>🔎</button>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="pedidos.html">Meus Pedidos</a></li>
+        </ul>
+    </nav>
+    <div class="user-actions">
+        <!-- O JS manipula esse bloco de login dinamicamente -->
+        <div class="auth-links" id="authLinks"></div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- MODAL DE LOGIN (Cole no final do body de suas páginas) -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="toggleLoginModal()">&times;</span>
+        <h3 style="margin-bottom: 20px; text-align: center;">Entrar na Jhuby</h3>
+        <form onsubmit="loginUser(event)">
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit" class="btn accent" style="width: 100%;">Entrar</button>
+        </form>
+    </div>
+</div>
+</html>

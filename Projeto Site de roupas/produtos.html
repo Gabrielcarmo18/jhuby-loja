@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo | Jhuby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- (Mesmo header com carrinho do index.html deve ser incluído aqui) -->
+    <header>
+        <div class="logo"><a href="index.html">JHUBY</a></div>
+        <div class="user-actions">
+            <div class="cart-icon" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></div>
+        </div>
+    </header>
+
+    <main class="container" style="display: flex; gap: 30px;">
+        <aside style="width: 250px;">
+            <h3>Filtros</h3>
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Categoria</label>
+                <select><option>Todos</option><option>Masculino</option><option>Feminino</option></select>
+            </div>
+            <div class="form-group">
+                <label>Preço Máximo</label>
+                <input type="range" min="0" max="500" style="width: 100%;">
+            </div>
+            <button class="btn" style="width: 100%;">Filtrar</button>
+        </aside>
+
+        <div class="product-grid" style="flex: 1;">
+            <!-- Renderização do Grid de Produtos -->
+            <div class="product-card">
+                <img src="https://placehold.co/400x500?text=Calca+Jeans" alt="Calça">
+                <div class="product-info">
+                    <h3>Calça Jeans Slim</h3>
+                    <p class="product-price">R$ 149,90</p>
+                    <a href="detalhes.html" class="btn">Ver Detalhes</a>
+                </div>
+            </div>
+            <!-- Mais produtos aqui... -->
+        </div>
+    </main>
+
+    <!-- Sidebar do Carrinho -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <!-- Conteúdo idêntico ao do index.html -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
